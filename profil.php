@@ -108,7 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     Username
 
                     <input type="text"
-                           value="<?= e($customer['username']) ?>"
+                           value="<?= e($customer['email']) ?>"
                            readonly>
                 </label>
 

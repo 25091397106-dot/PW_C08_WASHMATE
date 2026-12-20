@@ -52,8 +52,16 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 <label>Nama lengkap<input name="nama" required minlength="2" maxlength="100" autocomplete="name" value="<?=e($_POST['nama']??'')?>"></label>
 <label>Nomor HP<input name="telepon" type="tel" required pattern="[0-9]{10,15}" autocomplete="tel" value="<?=e($_POST['telepon']??'')?>" placeholder="08xxxxxxxxxx"></label>
 <?php endif;?>
-<label>Username<input name="username" required maxlength="50" <?=($register||$setup)?'pattern="[A-Za-z0-9_]{3,50}" minlength="3"':''?> autocomplete="username" value="<?=e($_POST['username']??'')?>"></label>
-<label>Password<input name="password" type="password" required <?=($register||$setup)?'minlength="8" maxlength="72" autocomplete="new-password"':'autocomplete="current-password"'?>></label>
+<label>Email
+    <input
+        type="email"
+        name="username"
+        required
+        maxlength="254"
+        autocomplete="username"
+        value="<?=e($_POST['username']??'')?>"
+    >
+</label>Password<input name="password" type="password" required <?=($register||$setup)?'minlength="8" maxlength="72" autocomplete="new-password"':'autocomplete="current-password"'?>></label>
 <?php if($register||$setup):?><label>Konfirmasi password<input name="password_confirmation" type="password" required minlength="8" maxlength="72" autocomplete="new-password"></label><?php endif;?>
 <button type="submit" class="btn"><?=$register?'Daftar akun':($setup?'Buat akun admin':'Masuk sebagai '.($role==='admin'?'admin':'pelanggan'))?></button>
 </form>
