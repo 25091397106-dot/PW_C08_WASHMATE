@@ -14,7 +14,22 @@ $catalog=$services->all(true);
 <header class="site-header"><div class="nav-wrap"><a class="brand" href="index.php"><span class="brand-icon">w<span>.</span></span> WashMate<span class="brand-dot">.</span></a>
 <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
 <nav class="site-nav" aria-label="Navigasi utama"><?php foreach($pages as $key=>$label):?><a href="index.php?page=<?=e($key)?>" <?=$page===$key?'aria-current="page"':''?>><?=e($label)?></a><?php endforeach;?></nav>
-<div class="customer-account"><span class="customer-name" title="<?=e($customer['nama'])?>">Halo, <?=e($customer['nama'])?></span><form method="post" action="logout.php"><input type="hidden" name="csrf" value="<?=e(csrf())?>"><button class="btn btn-small btn-outline" type="submit">Logout</button></form></div></div></header>
+<div class="customer-account">
+    <span class="customer-name" title="<?=e($customer['nama'])?>">
+        Halo, <?=e($customer['nama'])?>
+    </span>
+
+    <a href="profil.php" class="btn btn-small btn-outline">
+        Profil
+    </a>
+
+    <form method="post" action="logout.php">
+        <input type="hidden" name="csrf" value="<?=e(csrf())?>">
+        <button class="btn btn-small btn-outline" type="submit">
+            Logout
+        </button>
+    </form>
+</div></div></header>
 <main class="site-main">
 <?php if($page==='home'):?>
 <section class="hero">
