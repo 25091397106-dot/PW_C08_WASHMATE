@@ -44,4 +44,71 @@ final class Customer {
         unset($_SESSION['customer_id'],$_SESSION['customer_name']);
         session_regenerate_id(true);
     }
+    public function updateProfile(int $id, array $data): void {
+    $name = trim($data['nama'] ?? '');
+    $phone = trim($data['telepon'] ?? '');
+
+    if (
+        strlen($name) < 2 ||
+        strlen($name) > 100 ||
+        !preg_match('/^[0-9]{10,15}$/', $phone)
+    ) {
+        throw new InvalidArgumentException(
+            'Nama atau nomor HP tidak valid.'
+        );
+    }
+
+    $s = $this->db->prepare(
+        'UPDATE pelanggan SET nama=?, telepon=? WHERE id=?'
+    );
+
+    $s->execute([$name, $phone, $id]);
+
+    if (
+        isset($_SESSION['customer_id']) &&
+        (int)$_SESSION['customer_id'] === $id
+    ) {
+        $_SESSION['customer_name'] = $name;
+    }
+}
+
+public function changePassword(int $id, array $data): void {
+    $oldPassword = $data['password_lama'] ?? '';
+    $newPassword = $data['password_baru'] ?? '';
+    $confirmation = $data['konfirmasi'] ?? '';
+
+    $s = $this->db->prepare(
+        'SELECT password FROM pelanggan WHERE id=?'
+    );
+
+    $s->execute([$id]);
+    $user = $s->fetch();
+
+    if (!$user || !password_verify($oldPassword, $user['password'])) {
+        throw new InvalidArgumentException(
+            'Password lama tidak sesuai.'
+        );
+    }
+
+    if (
+        strlen($newPassword) < 8 ||
+        strlen($newPassword) > 72 ||
+        $newPassword !== $confirmation
+    ) {
+        throw new InvalidArgumentException(
+            'Password baru minimal 8 karakter dan konfirmasi harus sesuai.'
+        );
+    }
+
+    $s = $this->db->prepare(
+        'UPDATE pelanggan SET password=? WHERE id=?'
+    );
+
+    $s->execute([
+        password_hash($newPassword, PASSWORD_DEFAULT),
+        $id
+    ]);
+
+    session_regenerate_id(true);
+}
 }
