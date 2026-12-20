@@ -1,7 +1,0 @@
-{
-    "name": "washmate/laundry",
-    "description": "Website layanan laundry untuk UAS Pemrograman Web",
-    "type": "project",
-    "require": {"php": ">=8.0", "ext-pdo": "*", "ext-pdo_mysql": "*"},
-    "autoload": {"psr-4": {"WashMate\\": "src/"}}
-}
