@@ -41,14 +41,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($password !== ($_POST['password_confirmation'] ?? '')) {
                 throw new InvalidArgumentException(
-                    'Konfirmasi password tidak cocok.'
+                    'Konfirmasi password tidak cocok'
                 );
             }
 
             $auth->setup($username, $password);
 
             $_SESSION['flash'] =
-                'Akun admin berhasil dibuat. Masuk menggunakan username dan password tadi.';
+                'Akun admin berhasil dibuat Masuk menggunakan username dan password tadi';
 
             redirect('login.php?role=admin');
         }
@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $customers->register($_POST);
 
             $_SESSION['flash'] =
-                'Akun pelanggan berhasil dibuat. Silakan masuk.';
+                'Akun pelanggan berhasil dibuat Silakan masuk';
 
             redirect('login.php');
         }
@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Membatasi percobaan login
         if (time() < ($_SESSION['login_after'] ?? 0)) {
             throw new InvalidArgumentException(
-                'Tunggu beberapa detik sebelum mencoba lagi.'
+                'Tunggu beberapa detik sebelum mencoba lagi'
             );
         }
 
@@ -81,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['login_after'] = time() + 2;
 
             throw new InvalidArgumentException(
-                'Username atau password salah.'
+                'Username atau password salah'
             );
         }
 
@@ -95,7 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         error_log($ex->getMessage());
 
-        $error = 'Tidak dapat memproses akun. Periksa database atau gunakan username lain.';
+        $error = 'Tidak dapat memproses akun Periksa database atau gunakan username lain';
     }
 }
 
@@ -125,19 +125,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <a class="brand" href="login.php">
                 <span class="brand-icon">w<span>.</span></span>
-                WashMate.
+                WashMate
             </a>
 
             <img src="img/mesin cuci.png"
                  alt="Mesin cuci WashMate berwarna sage green">
 
             <h2>
-                Cucian beres.<br>
-                Hari lebih santai.
+                Cucian beres<br>
+                Hari lebih santai
             </h2>
 
             <p>
-                Layanan laundry praktis, dari pemesanan hingga selesai.
+                Layanan laundry praktis, dari pemesanan hingga selesai
             </p>
 
         </section>
@@ -160,10 +160,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <p>
                 <?= $register
-                    ? 'Daftar untuk memesan dan melacak laundry.'
+                    ? 'Daftar untuk memesan dan melacak laundry'
                     : ($setup
-                        ? 'Buat akun administrator untuk pengaturan pertama.'
-                        : 'Pilih jenis akun untuk melanjutkan.') ?>
+                        ? 'Buat akun administrator untuk pengaturan pertama'
+                        : 'Pilih jenis akun untuk melanjutkan') ?>
             </p>
 
             <!-- Pilihan jenis akun -->

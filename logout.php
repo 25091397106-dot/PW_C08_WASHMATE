@@ -5,7 +5,7 @@ require __DIR__ . '/bootstrap.php';
 // Memastikan proses logout menggunakan metode POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
-    exit('Metode tidak diizinkan.');
+    exit('Metode tidak diizinkan');
 }
 
 // Memeriksa keamanan token CSRF

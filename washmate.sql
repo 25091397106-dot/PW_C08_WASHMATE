@@ -45,3 +45,11 @@ CREATE TABLE IF NOT EXISTS pesanan (
     FOREIGN KEY(layanan_id) REFERENCES layanan(id),
     INDEX (status), INDEX (telepon)
 ) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS ulasan (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    pesanan_id INT UNSIGNED NOT NULL UNIQUE,
+    rating TINYINT UNSIGNED NOT NULL,
+    komentar VARCHAR(500),
+    dibuat_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (pesanan_id) REFERENCES pesanan(id)
+);
